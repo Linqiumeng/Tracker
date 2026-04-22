@@ -50,9 +50,9 @@
 - [x] Integrate goal progress into dashboard cards
 - [x] Commit: "feat: goals"
 
-## Phase 7: Polish & Deploy
-- [ ] Mobile navigation (bottom tab bar on phone, top tabs on desktop)
-- [ ] Loading states, error states, empty states for all pages
-- [ ] Favicon and PWA manifest (installable on phone home screen)
-- [ ] Deploy to Vercel, set env vars, verify
-- [ ] Commit: "chore: deploy"
+## Phase 7: Polish & Deploy ✅ (deploy pending user action)
+- [x] Mobile navigation (bottom tab bar on phone, top tabs on desktop)
+- [x] Loading states, error states, empty states for all pages
+- [x] Favicon and PWA manifest (installable on phone home screen)
+- [ ] Deploy to Vercel, set env vars, verify  ← user action required
+- [x] Commit: "chore: polish"

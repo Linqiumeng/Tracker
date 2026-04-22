@@ -43,12 +43,12 @@
 - [x] Mobile-responsive grid (stack on small screens)
 - [x] Commit: "feat: dashboard"
 
-## Phase 6: Goals
-- [ ] Page: `/goals` — weight goal card, monthly budget card, per-category budget
-- [ ] Goal CRUD (set target, deadline, edit, delete)
-- [ ] Progress bars with color thresholds (green < 70%, amber 70–90%, red > 90%)
-- [ ] Integrate goal progress into dashboard cards
-- [ ] Commit: "feat: goals"
+## Phase 6: Goals ✅
+- [x] Page: `/goals` — weight goal card, monthly budget card, per-category budget
+- [x] Goal CRUD (set target, deadline, edit, delete)
+- [x] Progress bars with color thresholds (green < 70%, amber 70–90%, red > 90%)
+- [x] Integrate goal progress into dashboard cards
+- [x] Commit: "feat: goals"
 
 ## Phase 7: Polish & Deploy
 - [ ] Mobile navigation (bottom tab bar on phone, top tabs on desktop)

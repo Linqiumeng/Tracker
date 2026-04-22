@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
-import type { Expense, WeightLog, Category } from "@/lib/types";
+import type { Expense, WeightLog, Category, Goal } from "@/lib/types";
 
 function isoWeekBounds(): { from: string; to: string } {
   const now = new Date();
@@ -31,6 +31,8 @@ export interface DashboardData {
   weekExpenses: (Expense & { category: Category | null })[];
   weight30d: WeightLog[];
   recentExpenses: (Expense & { category: Category | null })[];
+  monthlyBudgetGoal: Goal | null;
+  weightGoal: Goal | null;
 }
 
 export async function getDashboardData(): Promise<DashboardData> {
@@ -40,7 +42,7 @@ export async function getDashboardData(): Promise<DashboardData> {
   const today = new Date().toISOString().slice(0, 10);
   const day30ago = new Date(Date.now() - 30 * 86400_000).toISOString().slice(0, 10);
 
-  const [weekRes, monthRes, recentRes, weightAllRes, weight30dRes] = await Promise.all([
+  const [weekRes, monthRes, recentRes, weightAllRes, weight30dRes, goalsRes] = await Promise.all([
     supabase
       .from("expenses")
       .select("amount")
@@ -68,6 +70,10 @@ export async function getDashboardData(): Promise<DashboardData> {
       .gte("date", day30ago)
       .lte("date", today)
       .order("date", { ascending: true }),
+    supabase
+      .from("goals")
+      .select("*")
+      .in("type", ["monthly_budget", "weight"]),
   ]);
 
   const weeklyTotal = (weekRes.data ?? []).reduce(
@@ -93,6 +99,10 @@ export async function getDashboardData(): Promise<DashboardData> {
     .gte("date", week.from)
     .lte("date", week.to);
 
+  const goals = (goalsRes.data ?? []) as Goal[];
+  const monthlyBudgetGoal = goals.find((g) => g.type === "monthly_budget") ?? null;
+  const weightGoal = goals.find((g) => g.type === "weight") ?? null;
+
   return {
     weeklyTotal,
     monthlyTotal,
@@ -101,5 +111,7 @@ export async function getDashboardData(): Promise<DashboardData> {
     weekExpenses: (weekExpensesRaw ?? []) as (Expense & { category: Category | null })[],
     weight30d: (weight30dRes.data ?? []) as WeightLog[],
     recentExpenses: (recentRes.data ?? []) as (Expense & { category: Category | null })[],
+    monthlyBudgetGoal,
+    weightGoal,
   };
 }

@@ -12,15 +12,30 @@ interface Props {
   data: DashboardData;
 }
 
+function ProgressBar({ pct }: { pct: number }) {
+  const clamped = Math.min(pct, 100);
+  const color =
+    pct < 70 ? "bg-emerald-400" : pct < 90 ? "bg-amber-400" : "bg-red-400";
+  return (
+    <div className="mt-3 h-1 w-full rounded-full bg-neutral-100 overflow-hidden">
+      <div
+        className={`h-1 rounded-full transition-all ${color}`}
+        style={{ width: `${clamped}%` }}
+      />
+    </div>
+  );
+}
+
 interface SummaryCardProps {
   label: string;
   value: string;
   sub?: string;
   subColor?: "green" | "red" | "neutral";
+  progressPct?: number;
   href?: string;
 }
 
-function SummaryCard({ label, value, sub, subColor = "neutral", href }: SummaryCardProps) {
+function SummaryCard({ label, value, sub, subColor = "neutral", progressPct, href }: SummaryCardProps) {
   const subColors = {
     green: "text-emerald-600",
     red: "text-red-500",
@@ -34,12 +49,11 @@ function SummaryCard({ label, value, sub, subColor = "neutral", href }: SummaryC
       {sub && (
         <p className={`text-xs mt-2 ${subColors[subColor]}`}>{sub}</p>
       )}
+      {progressPct !== undefined && <ProgressBar pct={progressPct} />}
     </div>
   );
 
-  if (href) {
-    return <Link href={href} className="block">{inner}</Link>;
-  }
+  if (href) return <Link href={href} className="block h-full">{inner}</Link>;
   return inner;
 }
 
@@ -52,6 +66,8 @@ export function DashboardView({ data }: Props) {
     weekExpenses,
     weight30d,
     recentExpenses,
+    monthlyBudgetGoal,
+    weightGoal,
   } = data;
 
   const donutData = useMemo<DonutSlice[]>(() => {
@@ -72,20 +88,43 @@ export function DashboardView({ data }: Props) {
     return Array.from(byCategory.values()).sort((a, b) => b.value - a.value);
   }, [weekExpenses]);
 
-  const weightSubColor =
-    weight30dChange === null
-      ? "neutral"
-      : weight30dChange < 0
+  const weightSubColor: "green" | "red" | "neutral" =
+    weight30dChange === null ? "neutral"
+    : weight30dChange < 0 ? "green"
+    : weight30dChange > 0 ? "red"
+    : "neutral";
+
+  // monthly budget progress
+  const budgetPct = monthlyBudgetGoal?.target_value
+    ? (monthlyTotal / monthlyBudgetGoal.target_value) * 100
+    : undefined;
+  const budgetSub = monthlyBudgetGoal?.target_value
+    ? (budgetPct ?? 0) >= 100
+      ? `over budget ($${monthlyBudgetGoal.target_value.toFixed(0)})`
+      : `of $${monthlyBudgetGoal.target_value.toFixed(0)} budget`
+    : "expenses";
+  const budgetSubColor: "green" | "red" | "neutral" =
+    budgetPct === undefined ? "neutral"
+    : budgetPct >= 100 ? "red"
+    : budgetPct >= 90 ? "red"
+    : "neutral";
+
+  // weight goal sub
+  const weightGoalSub = weightGoal?.target_value && currentWeight !== null
+    ? currentWeight <= weightGoal.target_value
+      ? `goal reached ✓`
+      : `goal: ${weightGoal.target_value} kg`
+    : undefined;
+  const weightGoalColor: "green" | "red" | "neutral" =
+    weightGoal?.target_value && currentWeight !== null && currentWeight <= weightGoal.target_value
       ? "green"
-      : weight30dChange > 0
-      ? "red"
       : "neutral";
 
   return (
     <div className="max-w-lg mx-auto px-4 py-6 space-y-6">
       <h1 className="text-xl font-medium text-neutral-900">Overview</h1>
 
-      {/* 4 summary cards — 2×2 grid */}
+      {/* 4 summary cards */}
       <div className="grid grid-cols-2 gap-3">
         <SummaryCard
           label="This week"
@@ -96,12 +135,16 @@ export function DashboardView({ data }: Props) {
         <SummaryCard
           label="This month"
           value={`$${monthlyTotal.toFixed(2)}`}
-          sub="expenses"
+          sub={budgetSub}
+          subColor={budgetSubColor}
+          progressPct={budgetPct}
           href="/expenses"
         />
         <SummaryCard
           label="Current weight"
           value={currentWeight !== null ? `${currentWeight.toFixed(1)} kg` : "—"}
+          sub={weightGoalSub}
+          subColor={weightGoalColor}
           href="/weight"
         />
         <SummaryCard

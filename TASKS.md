@@ -1,21 +1,21 @@
 # Tasks
 
-## Phase 1: Project Setup
-- [ ] Initialize Next.js 15 project with TypeScript, Tailwind, App Router, pnpm
-- [ ] Install shadcn/ui and init with neutral color scheme
-- [ ] Install Recharts, @supabase/supabase-js, @supabase/ssr
-- [ ] Set up `/lib/supabase/client.ts` and `/lib/supabase/server.ts`
-- [ ] Create `.env.local` template (`.env.local.example`)
-- [ ] Set up basic layout: root layout with font, global CSS, minimal reset
-- [ ] Commit: "chore: project scaffolding"
+## Phase 1: Project Setup ✅
+- [x] Initialize Next.js 15 project with TypeScript, Tailwind, App Router, pnpm
+- [x] Install shadcn/ui and init with neutral color scheme
+- [x] Install Recharts, @supabase/supabase-js, @supabase/ssr
+- [x] Set up `/lib/supabase/client.ts` and `/lib/supabase/server.ts`
+- [x] Create `.env.local` template (`.env.local.example`)
+- [x] Set up basic layout: root layout with font, global CSS, minimal reset
+- [x] Commit: "chore: project scaffolding"
 
-## Phase 2: Database & Auth
-- [ ] Write SQL migration file: tables (expenses, categories, weight_logs, goals) + RLS policies
-- [ ] Provide SQL for user to run in Supabase dashboard (Claude cannot run it directly)
-- [ ] Seed default categories (groceries, Delivery, Amazon, Entertainment, Else, 房租) — to be inserted after first login
-- [ ] Build auth pages: `/login` (magic link form), `/auth/callback` route handler
-- [ ] Middleware to protect all routes except `/login`
-- [ ] Commit: "feat: supabase schema and auth"
+## Phase 2: Database & Auth ✅
+- [x] Write SQL migration file: tables (expenses, categories, weight_logs, goals) + RLS policies
+- [x] Provide SQL for user to run in Supabase dashboard (Claude cannot run it directly)
+- [x] Seed default categories (groceries, Delivery, Amazon, Entertainment, Else, 房租) — to be inserted after first login
+- [x] Build auth pages: `/login` (magic link form), `/auth/callback` route handler
+- [x] Middleware to protect all routes except `/login`
+- [x] Commit: "feat: supabase schema and auth"
 
 ## Phase 3: Expense Logging
 - [ ] Page: `/expenses` — list view with category filter pills

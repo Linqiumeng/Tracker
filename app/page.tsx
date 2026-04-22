@@ -1,7 +1,7 @@
-export default function Home() {
-  return (
-    <main className="flex min-h-screen items-center justify-center">
-      <p className="text-neutral-400 text-sm">Tracker — coming soon</p>
-    </main>
-  );
+import { getDashboardData } from "@/lib/queries/dashboard";
+import { DashboardView } from "./_components/dashboard-view";
+
+export default async function Home() {
+  const data = await getDashboardData();
+  return <DashboardView data={data} />;
 }

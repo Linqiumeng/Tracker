@@ -37,11 +37,11 @@
 - [x] CSV export / import for weight logs
 - [x] Commit: "feat: weight tracking"
 
-## Phase 5: Dashboard
-- [ ] Page: `/` (home) — 4 summary cards + 2 charts + recent list
-- [ ] Aggregate queries (weekly totals, monthly totals, etc.) in `/lib/queries/`
-- [ ] Mobile-responsive grid (stack on small screens)
-- [ ] Commit: "feat: dashboard"
+## Phase 5: Dashboard ✅
+- [x] Page: `/` (home) — 4 summary cards + 2 charts + recent list
+- [x] Aggregate queries (weekly totals, monthly totals, etc.) in `/lib/queries/`
+- [x] Mobile-responsive grid (stack on small screens)
+- [x] Commit: "feat: dashboard"
 
 ## Phase 6: Goals
 - [ ] Page: `/goals` — weight goal card, monthly budget card, per-category budget

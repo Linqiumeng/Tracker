@@ -17,15 +17,15 @@
 - [x] Middleware to protect all routes except `/login`
 - [x] Commit: "feat: supabase schema and auth"
 
-## Phase 3: Expense Logging
-- [ ] Page: `/expenses` — list view with category filter pills
-- [ ] Add-expense form (modal or sheet): name, amount, category dropdown, date picker, note
-- [ ] Edit & delete expense (swipe on mobile, hover button on desktop)
-- [ ] Category management: list, add, rename, change color, delete
-- [ ] Donut chart component (reusable)
-- [ ] CSV export (download current filtered view)
-- [ ] CSV import (parse, preview, confirm)
-- [ ] Commit: "feat: expense CRUD with charts"
+## Phase 3: Expense Logging ✅
+- [x] Page: `/expenses` — list view with category filter pills
+- [x] Add-expense form (modal or sheet): name, amount, category dropdown, date picker, note
+- [x] Edit & delete expense (swipe on mobile, hover button on desktop)
+- [x] Category management: list, add, rename, change color, delete
+- [x] Donut chart component (reusable)
+- [x] CSV export (download current filtered view)
+- [x] CSV import (parse, preview, confirm)
+- [x] Commit: "feat: expense CRUD with charts"
 
 ## Phase 4: Weight Logging
 - [ ] Page: `/weight` — list + line chart

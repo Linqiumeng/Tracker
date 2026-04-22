@@ -27,15 +27,15 @@
 - [x] CSV import (parse, preview, confirm)
 - [x] Commit: "feat: expense CRUD with charts"
 
-## Phase 4: Weight Logging
-- [ ] Page: `/weight` — list + line chart
-- [ ] Add-weight form: weight_kg (number input with 0.01 step), date, note
-- [ ] Edit & delete weight record
-- [ ] Time range toggle: 7d / 30d / 90d / all
-- [ ] Summary stats row: current, 7-day avg, min, max
-- [ ] Line chart with optional target line overlay
-- [ ] CSV export / import for weight logs
-- [ ] Commit: "feat: weight tracking"
+## Phase 4: Weight Logging ✅
+- [x] Page: `/weight` — list + line chart
+- [x] Add-weight form: weight_kg (number input with 0.01 step), date, note
+- [x] Edit & delete weight record
+- [x] Time range toggle: 7d / 30d / 90d / all
+- [x] Summary stats row: current, 7-day avg, min, max
+- [x] Line chart with optional target line overlay
+- [x] CSV export / import for weight logs
+- [x] Commit: "feat: weight tracking"
 
 ## Phase 5: Dashboard
 - [ ] Page: `/` (home) — 4 summary cards + 2 charts + recent list

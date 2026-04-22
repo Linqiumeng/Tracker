@@ -1,4 +1,4 @@
-import type { Expense, Category } from "./types";
+import type { Expense, Category, WeightLog } from "./types";
 
 export function expensesToCsv(expenses: Expense[]): string {
   const header = "date,name,amount,category,note";
@@ -34,6 +34,42 @@ export function parseCsv(text: string): CsvRow[] {
       amount,
       categoryName: cols[3]?.trim() ?? "",
       note: cols[4]?.trim() ?? "",
+    });
+  }
+  return rows;
+}
+
+// ── weight ────────────────────────────────────────────────────
+
+export function weightLogsToCsv(logs: WeightLog[]): string {
+  const header = "date,weight_kg,note";
+  const rows = logs.map((l) => {
+    const note = (l.note ?? "").replace(/"/g, '""');
+    return `${l.date},${l.weight_kg},"${note}"`;
+  });
+  return [header, ...rows].join("\n");
+}
+
+export interface WeightCsvRow {
+  date: string;
+  weight_kg: number;
+  note: string;
+}
+
+export function parseWeightCsv(text: string): WeightCsvRow[] {
+  const lines = text.trim().split("\n");
+  if (lines.length < 2) return [];
+
+  const rows: WeightCsvRow[] = [];
+  for (let i = 1; i < lines.length; i++) {
+    const cols = splitCsvLine(lines[i]);
+    if (cols.length < 2) continue;
+    const weight_kg = parseFloat(cols[1]);
+    if (isNaN(weight_kg)) continue;
+    rows.push({
+      date: cols[0]?.trim() ?? "",
+      weight_kg,
+      note: cols[2]?.trim() ?? "",
     });
   }
   return rows;
